@@ -34,8 +34,8 @@ export async function selectContext({ prompt, cwd, config }) {
   const key = apiKey();
   if (!key) return finish("", { skipped: "no-jev-key" });
 
-  const signal = AbortSignal.timeout(config.timeoutMs);
   try {
+    const signal = AbortSignal.timeout(config.timeoutMs);
     const baseUrl = workerUrl(config);
     await assertOwnWorker({ baseUrl, signal, wildcard: workerBindsAllInterfaces(config) });
     const { rows, project } = await findCandidates({
