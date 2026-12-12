@@ -78,7 +78,9 @@ export function normalize(config) {
   out.minProbability = between(out.minProbability, 0, 1, DEFAULTS.minProbability);
   out.narrativeChars = between(out.narrativeChars, 100, 10000, DEFAULTS.narrativeChars);
   out.minPromptChars = between(out.minPromptChars, 0, 1000, DEFAULTS.minPromptChars);
-  out.timeoutMs = between(out.timeoutMs, 500, 30000, DEFAULTS.timeoutMs);
+  out.timeoutMs = Number.isInteger(out.timeoutMs)
+    ? between(out.timeoutMs, 500, 30000, DEFAULTS.timeoutMs)
+    : DEFAULTS.timeoutMs;
   out.enabled = ![false, 0, "false", "0", "no", "off"].includes(typeof out.enabled === "string" ? out.enabled.trim().toLowerCase() : out.enabled);
   out.logPrompt = out.logPrompt === true;
   out.allowRemoteWorker = out.allowRemoteWorker === true;
