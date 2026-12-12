@@ -31,7 +31,7 @@ export async function findCandidates({ baseUrl, query, cwd, limit, scope, settin
     if (projects.length) {
       const rows = await searchObservations({ baseUrl, query, projects, limit, signal });
       if (rows.length || scope === "project") return { rows, project: projects.at(-1) };
-    } else if (scope === "project") {
+    } else {
       return { rows: [], project: null };
     }
   }
