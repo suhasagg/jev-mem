@@ -40,7 +40,7 @@ export function buildPayload(prompt, rows) {
 export function choose(rows, answers, config) {
   const scored = rows.map((row, i) => {
     const p = answers?.[`r${i + 1}`]?.noul;
-    return { row, vectorRank: i + 1, probability: Number.isFinite(p) ? p : null };
+    return { row, vectorRank: i + 1, probability: Number.isFinite(p) && p >= 0 && p <= 1 ? p : null };
   });
   const passed = scored
     .filter((s) => s.probability !== null && s.probability >= config.minProbability)
